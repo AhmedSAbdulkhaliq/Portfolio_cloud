@@ -1,0 +1,202 @@
+/* ==========================================================================
+   Responsive Breakpoints (1920px, 1440px, 768px, 390px, 320px) & RTL Support
+   ========================================================================== */
+
+@media (min-width: 1200px) {
+  .mobile-drawer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-visual-stage {
+    height: 400px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .section-surface {
+    padding: 68px 0;
+  }
+
+  .hero-section {
+    min-height: auto;
+    padding: 40px 0 56px;
+  }
+
+  .hero-visual-stage {
+    height: 360px;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body {
+    padding-top: 58px;
+  }
+
+  .site-header {
+    min-height: 58px;
+  }
+
+  .mobile-drawer {
+    top: 66px;
+    inset-inline-end: 12px;
+    max-height: calc(100vh - 80px);
+  }
+
+  .section-surface {
+    padding: 56px 0;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+  }
+
+  .hero-visual-stage {
+    height: 300px;
+  }
+
+  .floating-service-node {
+    padding: 5px 9px;
+    font-size: 0.6875rem;
+  }
+
+  .cloud-card {
+    padding: 20px;
+  }
+
+  .arch-lab-wrapper,
+  .arch-diagram-stage {
+    padding: 16px;
+  }
+
+  .terminal-body {
+    padding: 14px;
+    font-size: 0.8125rem;
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .nav-shell {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .nav-utilities {
+    gap: 6px;
+  }
+
+  .brand-wordmark {
+    font-size: 0.95rem;
+    gap: 7px;
+    min-width: 0;
+    flex: 0 1 auto;
+    overflow: hidden;
+  }
+
+  .brand-wordmark > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-monogram {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .util-btn {
+    min-height: 38px;
+    padding: 6px 9px;
+    font-size: 0.75rem;
+  }
+
+  .mobile-menu-toggle {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 440px) {
+  #themeToggleText {
+    display: none;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn-cloud-primary,
+  .hero-actions .btn-cloud-secondary {
+    width: 100%;
+  }
+
+  .floating-service-node {
+    display: none;
+  }
+}
+
+@media (max-width: 379.98px) {
+  .nav-shell {
+    gap: 6px;
+  }
+
+  .nav-utilities {
+    gap: 4px;
+  }
+
+  .brand-wordmark {
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+
+  .brand-monogram {
+    width: 28px;
+    height: 28px;
+    font-size: 0.7rem;
+  }
+
+  .util-btn {
+    min-height: 36px;
+    padding: 5px 8px;
+  }
+
+  .mobile-menu-toggle {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 5px;
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Touch Devices: hide custom cursor & mouse glow */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-ring,
+  .mouse-glow {
+    display: none !important;
+  }
+}
+
+/* RTL Layout Refinements */
+html[dir="rtl"] .node-top-left { left: auto; right: 16px; }
+html[dir="rtl"] .node-top-right { right: auto; left: 16px; }
+html[dir="rtl"] .node-bottom-left { left: auto; right: 16px; }
+html[dir="rtl"] .node-bottom-right { right: auto; left: 16px; }

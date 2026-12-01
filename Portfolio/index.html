@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AWS Cloud Engineer | Cloud Security Specialist</title>
+    <meta
+      name="description"
+      content="Interactive portfolio for an AWS Cloud Engineer and Cloud Security Specialist featuring 3D cloud visualization, an interactive VPC architecture lab, a CLI simulator, and editable project templates."
+    />
+    <meta property="og:title" content="AWS Cloud Engineer | Cloud Security Specialist" />
+    <meta
+      property="og:description"
+      content="Explore AWS cloud architecture blueprints, interactive VPC topology, security controls, and technical skills."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+
+    <!-- Google Fonts: Outfit (Display), Plus Jakarta Sans (Body), JetBrains Mono (Code), Cairo (Arabic RTL) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local Stylesheets (works offline, via file://, Live Server, Vite, or static hosting) -->
+    <link rel="stylesheet" href="./assets/vendor/bootstrap.min.css" />
+    <link rel="stylesheet" href="./assets/css/themes.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/animations.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
+  </head>
+  <body>
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+    <!-- Loading Screen -->
+    <div id="pageLoader" class="page-loader" aria-hidden="true">
+      <div class="loader-inner">
+        <div class="loader-mark">
+          <i data-lucide="shield-check" style="width: 26px; height: 26px"></i>
+        </div>
+        <div class="loader-bar-track">
+          <div class="loader-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Bar & Desktop Pointer Effects -->
+    <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
+    <div id="mouseGlow" class="mouse-glow" aria-hidden="true"></div>
+    <div id="customCursorRing" class="custom-cursor-ring" aria-hidden="true"></div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="site-header">
+      <div class="container">
+        <div class="nav-shell">
+          <a href="#home" class="brand-wordmark">
+            <span class="brand-monogram" aria-hidden="true">CS</span>
+            <span data-i18n="brandName">CloudSec Portfolio</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="#home" class="nav-link-item is-active" data-i18n="navHome">Home</a>
+            <a href="#about" class="nav-link-item" data-i18n="navAbout">About</a>
+            <a href="#skills" class="nav-link-item" data-i18n="navSkills">Skills</a>
+            <a href="#aws-services" class="nav-link-item" data-i18n="navAws">AWS Services</a>
+            <a href="#projects" class="nav-link-item" data-i18n="navProjects">Projects</a>
+            <a href="#architecture" class="nav-link-item" data-i18n="navArch">Architecture</a>
+            <a href="#certifications" class="nav-link-item" data-i18n="navCerts">Certifications</a>
+            <a href="#contact" class="nav-link-item" data-i18n="navContact">Contact</a>
+          </nav>
+
+          <div class="nav-utilities">
+            <button type="button" id="langToggleBtn" class="util-btn" aria-label="Switch language to Arabic">
+              <i data-lucide="languages" style="width: 15px; height: 15px" aria-hidden="true"></i>
+              <span data-i18n="langToggleLabel">AR</span>
+            </button>
+
+            <button
+              type="button"
+              id="themeToggleBtn"
+              class="util-btn"
+              aria-label="Switch to light theme"
+              aria-pressed="false"
+            >
+              <span id="themeIconSun" aria-hidden="true">
+                <i data-lucide="sun" style="width: 15px; height: 15px"></i>
+              </span>
+              <span id="themeIconMoon" style="display: none" aria-hidden="true">
+                <i data-lucide="moon" style="width: 15px; height: 15px"></i>
+              </span>
+              <span id="themeToggleText">Light</span>
+            </button>
+
+            <button
+              type="button"
+              id="mobileMenuToggle"
+              class="util-btn mobile-menu-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobileDrawer"
+            >
+              <i data-lucide="menu" style="width: 20px; height: 20px" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer">
+      <div class="container">
+        <nav class="mobile-nav-list" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-nav-link" data-i18n="navHome">Home</a>
+          <a href="#about" class="mobile-nav-link" data-i18n="navAbout">About</a>
+          <a href="#skills" class="mobile-nav-link" data-i18n="navSkills">Skills</a>
+          <a href="#aws-services" class="mobile-nav-link" data-i18n="navAws">AWS Services</a>
+          <a href="#projects" class="mobile-nav-link" data-i18n="navProjects">Projects</a>
+          <a href="#architecture" class="mobile-nav-link" data-i18n="navArch">Architecture</a>
+          <a href="#certifications" class="mobile-nav-link" data-i18n="navCerts">Certifications</a>
+          <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a>
+        </nav>
+      </div>
+    </div>
+
+    <main id="mainContent">
+      <!-- B. Hero Section -->
+      <section id="home" class="hero-section grid-backdrop">
+        <canvas id="heroParticlesCanvas" class="hero-particles-canvas" aria-hidden="true"></canvas>
+        <div class="container position-relative">
+          <div class="row align-items-stretch g-4 g-lg-5">
+            <div class="col-lg-6 d-flex flex-column justify-content-center hero-content">
+              <div class="availability-line" data-editable="availability">
+                <i data-lucide="shield-check" style="width: 17px; height: 17px" aria-hidden="true"></i>
+                <span data-i18n="heroAvailability">Open to Cloud Engineering &amp; Security Roles (Editable)</span>
+              </div>
+
+              <h1 class="hero-title">
+                <span data-i18n="heroTitleStart">Building Secure &amp;</span>
+                <span class="hero-title-accent" data-i18n="heroTitleAccent">Scalable Cloud Solutions</span>
+              </h1>
+
+              <p class="hero-role" data-i18n="heroSubtitle">AWS Cloud Engineer | Cloud Security Enthusiast</p>
+
+              <p class="hero-lead" data-i18n="heroLead">
+                Focused on designing segmented AWS VPC topologies, least-privilege IAM governance, containerized workloads, and defense-in-depth infrastructure. Replace this editable intro with your own engineering story.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#projects" class="btn-cloud-primary magnetic-btn" data-i18n="heroBtnProjects">View My Projects</a>
+                <button type="button" class="btn-cloud-secondary" data-cv-download data-i18n="heroBtnCv">
+                  Download CV
+                </button>
+                <a href="#contact" class="btn-cloud-secondary" data-i18n="heroBtnContact">Contact Me</a>
+              </div>
+
+              <div class="hero-meta-strip">
+                <span data-i18n="heroMetaLocation">Location: Editable City / Remote</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="heroMetaFocus">Primary Focus: AWS Infrastructure &amp; Security</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="heroMetaMode">Static Portfolio Template</span>
+              </div>
+            </div>
+
+            <div class="col-lg-6 d-flex align-items-center">
+              <div id="heroVisualStage" class="hero-visual-stage">
+                <div id="hero3dMount" class="hero-3d-mount"></div>
+
+                <!-- Graceful Fallback if WebGL is unavailable -->
+                <div id="hero3dFallback" class="hero-3d-fallback">
+                  <div class="text-center">
+                    <i data-lucide="cloud" style="width: 56px; height: 56px; color: var(--accent-cyan)" aria-hidden="true"></i>
+                    <p class="mt-3 mb-0 fw-semibold">AWS Cloud &amp; Security Core</p>
+                  </div>
+                </div>
+
+                <!-- Floating AWS-Inspired Perimeter Nodes -->
+                <div class="floating-service-node node-top-left" aria-hidden="true">
+                  <i data-lucide="network" style="width: 15px; height: 15px; color: var(--accent-cyan)"></i>
+                  <span>Amazon VPC</span>
+                </div>
+                <div class="floating-service-node node-top-right" aria-hidden="true">
+                  <i data-lucide="key-round" style="width: 15px; height: 15px; color: var(--accent-green)"></i>
+                  <span>AWS IAM</span>
+                </div>
+                <div class="floating-service-node node-bottom-left" aria-hidden="true">
+                  <i data-lucide="box" style="width: 15px; height: 15px; color: var(--accent-blue)"></i>
+                  <span>Amazon ECS</span>
+                </div>
+                <div class="floating-service-node node-bottom-right" aria-hidden="true">
+                  <i data-lucide="shield" style="width: 15px; height: 15px; color: var(--accent-purple)"></i>
+                  <span>KMS &amp; TLS 1.3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. About Me Section -->
+      <section id="about" class="section-surface section-alt">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <div class="section-kicker">
+              <i data-lucide="user-check" style="width: 16px; height: 16px" aria-hidden="true"></i>
+              <span data-i18n="aboutKicker">About Me</span>
+            </div>
+            <h2 class="section-title" data-i18n="aboutTitle">Engineering Resilient &amp; Security-First Cloud Foundations</h2>
+            <p class="section-subtitle" data-i18n="aboutSubtitle">
+              A customizable engineering profile built around practical AWS infrastructure, network isolation, and cloud security fundamentals.
+            </p>
+          </div>
+
+          <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7 reveal-on-scroll">
+              <article class="cloud-card">
+                <h3 class="h4 fw-bold mb-3" data-i18n="aboutBioTitle">Profile &amp; Engineering Mindset</h3>
+                <p class="text-secondary mb-3" data-i18n="aboutBioP1">
+                  I am an aspiring AWS Cloud Engineer and Cloud Security specialist focused on building reliable, well-architected cloud environments. My interests center on VPC network segmentation, identity governance, automated monitoring, and container security.
+                </p>
+                <p class="text-secondary mb-4" data-i18n="aboutBioP2">
+                  Every cloud workload I design starts with the AWS Shared Responsibility Model, least-privilege IAM policies, encryption at rest and in transit, and clear observability. Replace this section with your personal background and career goals.
+                </p>
+
+                <div class="row g-3 pt-2 border-top border-secondary-subtle">
+                  <div class="col-sm-6">
+                    <h4 class="h6 fw-bold mb-1" style="color: var(--accent-cyan)" data-i18n="aboutFocus1Title">
+                      Cloud Engineering Goals
+                    </h4>
+                    <p class="small text-secondary mb-0" data-i18n="aboutFocus1Text">
+                      Architecting highly available, cost-aware AWS workloads using Infrastructure as Code and automated container deployments.
+                    </p>
+                  </div>
+                  <div class="col-sm-6">
+                    <h4 class="h6 fw-bold mb-1" style="color: var(--accent-green)" data-i18n="aboutFocus2Title">
+                      Security Mindset
+                    </h4>
+                    <p class="small text-secondary mb-0" data-i18n="aboutFocus2Text">
+                      Enforcing defense-in-depth across network layers, security groups, NACLs, KMS encryption, and continuous audit logging.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-lg-5 reveal-on-scroll">
+              <div class="row g-3 h-100">
+                <div class="col-6">
+                  <div class="cloud-card">
+                    <div
+                      class="stat-card-value tabular-nums"
+                      data-count-target="6"
+                      data-count-pad="2"
+                      data-i18n="stat1Value"
+                    >
+                      06
+                    </div>
+                    <div class="stat-card-label" data-i18n="stat1Label">Sample Architecture Blueprints</div>
+                    <div class="stat-card-note" data-i18n="stat1Note">Editable placeholder metric</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="cloud-card">
+                    <div
+                      class="stat-card-value tabular-nums"
+                      data-count-target="15"
+                      data-count-suffix="+"
+                      data-i18n="stat2Value"
+                    >
+                      15+
+                    </div>
+                    <div class="stat-card-label" data-i18n="stat2Label">AWS Core Services Mapped</div>
+                    <div class="stat-card-note" data-i18n="stat2Note">Editable placeholder metric</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="cloud-card">
+                    <div
+                      class="stat-card-value tabular-nums"
+                      data-count-target="3"
+                      data-count-pad="2"
+                      data-i18n="stat3Value"
+                    >
+                      03
+                    </div>
+                    <div class="stat-card-label" data-i18n="stat3Label">Target AWS Certifications</div>
+                    <div class="stat-card-note" data-i18n="stat3Note">Editable placeholder metric</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="cloud-card">
+                    <div
+                      class="stat-card-value tabular-nums"
+                      data-count-target="100"
+                      data-count-suffix="%"
+                      data-i18n="stat4Value"
+                    >
+                      100%
+                    </div>
+                    <div class="stat-card-label" data-i18n="stat4Label">Security-First Design Focus</div>
+                    <div class="stat-card-note" data-i18n="stat4Note">Editable placeholder metric</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Technical Skills Section -->
+      <section id="skills" class="section-surface">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <div class="section-kicker">
+              <i data-lucide="layers" style="width: 16px; height: 16px" aria-hidden="true"></i>
+              <span data-i18n="skillsKicker">Technical Capabilities</span>
+            </div>
+            <h2 class="section-title" data-i18n="skillsTitle">Cloud, Security &amp; Core Engineering Skills</h2>
+            <p class="section-subtitle" data-i18n="skillsSubtitle">
+              Skill bars represent customizable focus areas rather than invented proficiency scores—adjust values easily in assets/js/interactions.js.
+            </p>
+          </div>
+
+          <div class="filter-segmented" role="group" aria-label="Filter technical skills by category">
+            <button type="button" class="filter-tab-btn is-active" data-skill-filter="all" aria-pressed="true" data-i18n="filterAll">
+              All
+            </button>
+            <button type="button" class="filter-tab-btn" data-skill-filter="cloud" aria-pressed="false" data-i18n="filterCloud">
+              Cloud Computing
+            </button>
+            <button type="button" class="filter-tab-btn" data-skill-filter="security" aria-pressed="false" data-i18n="filterSecurity">
+              Cloud Security
+            </button>
+            <button type="button" class="filter-tab-btn" data-skill-filter="other" aria-pressed="false" data-i18n="filterOther">
+              Other Technical
+            </button>
+          </div>
+
+          <div id="skillsGrid" class="row g-3"></div>
+        </div>
+      </section>
+
+      <!-- E. AWS Services Showcase -->
+      <section id="aws-services" class="section-surface section-alt">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <div class="section-kicker">
+              <i data-lucide="server" style="width: 16px; height: 16px" aria-hidden="true"></i>
+              <span data-i18n="awsKicker">AWS Ecosystem</span>
+            </div>
+            <h2 class="section-title" data-i18n="awsTitle">AWS Services Showcase</h2>
+            <p class="section-subtitle" data-i18n="awsSubtitle">
+              Key AWS building blocks organized by infrastructure domain and practical workload use case.
+            </p>
+          </div>
+
+          <div class="filter-segmented" role="group" aria-label="Filter AWS services by category">
+            <button type="button" class="filter-tab-btn is-active" data-aws-filter="All" aria-pressed="true" data-i18n="awsCatAll">All</button>
+            <button type="button" class="filter-tab-btn" data-aws-filter="Compute" aria-pressed="false" data-i18n="awsCatCompute">Compute</button>
+            <button type="button" class="filter-tab-btn" data-aws-filter="Storage" aria-pressed="false" data-i18n="awsCatStorage">Storage</button>
+            <button type="button" class="filter-tab-btn" data-aws-filter="Networking" aria-pressed="false" data-i18n="awsCatNetworking">Networking</button>
+            <button type="button" class="filter-tab-btn" data-aws-filter="Security" aria-pressed="false" data-i18n="awsCatSecurity">Security</button>
+            <button type="button" class="filter-tab-btn" data-aws-filter="Database" aria-pressed="false" data-i18n="awsCatDatabase">Database</button>
+            <button type="button" class="filter-tab-btn" data-aws-filter="Monitoring" aria-pressed="false" data-i18n="awsCatMonitoring">Monitoring</button>
+          </div>
+
+          <div id="awsServicesGrid" class="row g-4"></div>
+        </div>
+      </section>
+
+      <!-- F. Featured Projects -->
+      <section id="projects" class="section-surface">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <div class="section-kicker">
+              <i data-lucide="folder-git-2" style="width: 16px; height: 16px" aria-hidden="true"></i>
+              <span data-i18n="projectsKicker">Editable Sample Works</span>
+            </div>
+            <h2 class="section-title" data-i18n="projectsTitle">Featured Cloud Architecture Projects</h2>
+            <p class="section-subtitle" data-i18n="projectsSubtitle">
+              These six entries are editable sample architecture templates demonstrating layout and structure—replace them with your completed repositories and deployments.
+            </p>
+          </div>
+
+          <div id="projectsGrid" class="row g-4"></div>
+        </div>
+      </section>
+
+      <!-- G. Interactive Cloud Architecture Lab -->
+      <section id="architecture" class="section-surface section-alt grid-backdrop">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <div class="section-kicker">
+              <i data-lucide="workflow" style="width: 16px; height: 16px" aria-hidden="true"></i>
+              <span data-i18n="archKicker">Interactive Cloud Lab</span>
+            </div>
+            <h2 class="section-title" data-i18n="archTitle">Interactive AWS VPC Architecture Visualization</h2>
+            <p class="section-subtitle" data-i18n="archSubtitle">
+              Click any infrastructure component below to inspect its subnet placement, security boundaries, and traffic flow.
+            </p>
+          </div>
+
+          <div class="filter-segmented" role="group" aria-label="Highlight architecture layer">
+            <button type="button" class="filter-tab-btn is-active" data-arch-filter="all" aria-pressed="true" data-i18n="archFilterAll">
+              Full Topology
+            </button>
+            <button type="button" class="filter-tab-btn" data-arch-filter="traffic" aria-pressed="false" data-i18n="archFilterTraffic">
+              Ingress Traffic Path
+            </button>
+            <button type="button" class="filter-tab-btn" data-arch-filter="security" aria-pressed="false" data-i18n="archFilterSecurity">
+              Security Boundaries
+            </button>
+          </div>
+
+          <div class="arch-lab-wrapper">
+            <div class="row g-4 align-items-stretch">
+              <div class="col-lg-8">
+                <div class="arch-diagram-stage">
+                  <!-- Animated SVG Traffic Connection Header -->
+                  <svg class="arch-svg-layer mb-3" viewBox="0 0 760 56" aria-hidden="true">
+                    <line x1="80" y1="28" x2="680" y2="28" stroke="rgba(59,130,246,0.28)" stroke-width="2" />
+                    <line x1="80" y1="28" x2="680" y2="28" stroke="#22D3EE" stroke-width="2.2" class="arch-flow-line" />
+                    <circle cx="80" cy="28" r="5" fill="#22D3EE" />
+                    <circle cx="280" cy="28" r="5" fill="#3B82F6" />
+                    <circle cx="480" cy="28" r="5" fill="#10B981" />
+                    <circle cx="680" cy="28" r="5" fill="#8B5CF6" />
+                  </svg>
+
+                  <!-- Edge Row -->
+                  <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                      <button type="button" class="arch-node-btn" data-arch-id="internet-users" aria-pressed="false">
+                        <div class="d-flex align-items-center gap-2 fw-semibold">
+                          <i data-lucide="globe" style="width: 17px; height: 17px; color: var(--accent-cyan)" aria-hidden="true"></i>
+                          <span>Internet Users</span>
+                        </div>
+                        <div class="small text-secondary mt-1">HTTPS / TLS 1.3 Clients</div>
+                      </button>
+                    </div>
+                    <div class="col-sm-6">
+                      <button type="button" class="arch-node-btn" data-arch-id="route-53" aria-pressed="false">
+                        <div class="d-flex align-items-center gap-2 fw-semibold">
+                          <i data-lucide="compass" style="width: 17px; height: 17px; color: var(--accent-blue)" aria-hidden="true"></i>
+                          <span>AWS Route 53</span>
+                        </div>
+                        <div class="small text-secondary mt-1">DNS &amp; Health Routing</div>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Public & Private VPC Subnets -->
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-5">
+                      <div class="arch-subnet-zone h-100">
+                        <button type="button" class="arch-node-btn mb-3" data-arch-id="public-subnet" aria-pressed="false">
+                          <div class="d-flex align-items-center gap-2 fw-semibold">
+                            <i data-lucide="network" style="width: 17px; height: 17px; color: var(--accent-blue)" aria-hidden="true"></i>
+                            <span>Public Subnet</span>
+                          </div>
+                          <div class="small text-secondary mt-1">Ingress &amp; NACL Perimeter</div>
+                        </button>
+
+                        <button type="button" class="arch-node-btn is-selected" data-arch-id="alb" aria-pressed="true">
+                          <div class="d-flex align-items-center gap-2 fw-semibold">
+                            <i data-lucide="git-fork" style="width: 17px; height: 17px; color: var(--accent-cyan)" aria-hidden="true"></i>
+                            <span>Application Load Balancer</span>
+                          </div>
+                          <div class="small text-secondary mt-1">TLS Termination · Port 443</div>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="col-md-7">
+                      <div class="arch-subnet-zone is-private h-100">
+                        <button type="button" class="arch-node-btn mb-3" data-arch-id="private-subnet" aria-pressed="false">
+                          <div class="d-flex align-items-center gap-2 fw-semibold">
+                            <i data-lucide="shield" style="width: 17px; height: 17px; color: var(--accent-green)" aria-hidden="true"></i>
+                            <span>Private Subnet</span>
+                          </div>
+                          <div class="small text-secondary mt-1">No Direct Public Internet Route</div>
+                        </button>
+
+                        <div class="row g-2">
+                          <div class="col-sm-6">
+                            <button type="button" class="arch-node-btn" data-arch-id="ecs" aria-pressed="false">
+                              <div class="d-flex align-items-center gap-2 fw-semibold">
+                                <i data-lucide="box" style="width: 16px; height: 16px; color: var(--accent-blue)" aria-hidden="true"></i>
+                                <span>Amazon ECS</span>
+                              </div>
+                              <div class="small text-secondary mt-1">Private Fargate Tasks</div>
+                            </button>
+                          </div>
+                          <div class="col-sm-6">
+                            <button type="button" class="arch-node-btn" data-arch-id="rds" aria-pressed="false">
+                              <div class="d-flex align-items-center gap-2 fw-semibold">
+                                <i data-lucide="database" style="width: 16px; height: 16px; color: var(--accent-purple)" aria-hidden="true"></i>
+                                <span>Amazon RDS</span>
+                              </div>
+                              <div class="small text-secondary mt-1">Encrypted Multi-AZ DB</div>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Storage & Security Perimeter Row -->
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <button type="button" class="arch-node-btn" data-arch-id="secure-storage" aria-pressed="false">
+                        <div class="d-flex align-items-center gap-2 fw-semibold">
+                          <i data-lucide="lock" style="width: 17px; height: 17px; color: var(--accent-green)" aria-hidden="true"></i>
+                          <span>Secure Storage</span>
+                        </div>
+                        <div class="small text-secondary mt-1">Amazon S3 + KMS + VPC Endpoint</div>
+                      </button>
+                    </div>
+                    <div class="col-sm-6">
+                      <button type="button" class="arch-node-btn" data-arch-id="security-groups" aria-pressed="false">
+                        <div class="d-flex align-items-center gap-2 fw-semibold">
+                          <i data-lucide="shield-check" style="width: 17px; height: 17px; color: var(--accent-cyan)" aria-hidden="true"></i>
+                          <span>Security Groups</span>
+                        </div>
+                        <div class="small text-secondary mt-1">Chained Stateful Firewalls</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <aside class="arch-inspector-panel" aria-live="polite">
+                  <div class="small fw-semibold mb-1" style="color: var(--accent-cyan)" data-i18n="archInspectorTitle">
+                    Component Inspector
+                  </div>
+                  <h3 id="archInspectorNodeTitle" class="h4 fw-bold mb-1">Application Load Balancer</h3>
+                  <div id="archInspectorNodeTier" class="font-mono small text-secondary mb-3">
+                    Public Subnet · Layer 7 Routing
+                  </div>
+
+                  <div class="mb-3">
+                    <div class="small fw-semibold mb-1">Role &amp; Architecture</div>
+                    <p id="archInspectorSummary" class="small text-secondary mb-0"></p>
+                  </div>
+
+                  <div class="mb-3">
+                    <div class="small fw-semibold mb-1" style="color: var(--accent-green)">Security Controls</div>
+                    <p id="archInspectorSecurity" class="small text-secondary mb-0"></p>
+                  </div>
+
+                  <div class="pt-3 border-top border-secondary-subtle">
+                    <div class="small fw-semibold mb-1">Traffic Flow</div>
+                    <p id="archInspectorFlow" class="small font-mono text-secondary mb-0"></p>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- H. Interactive Terminal Simulator -->
+      <section id="terminal" class="section-surface">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <div class="section-kicker">
+              <i data-lucide="terminal" style="width: 16px; height: 16px" aria-hidden="true"></i>
+              <span data-i18n="termKicker">Interactive CLI</span>
+            </div>
+            <h2 class="section-title" data-i18n="termTitle">Local Portfolio Terminal Simulator</h2>
+            <p class="section-subtitle" data-i18n="termSubtitle">
+              Explore portfolio sections using terminal commands (help, about, skills, projects, aws, contact, clear). Runs locally in your browser.
+            </p>
+          </div>
+
+          <div class="terminal-shortcuts" role="group" aria-label="Quick terminal commands">
+            <button type="button" class="term-shortcut-btn" data-term-cmd="help">help</button>
+            <button type="button" class="term-shortcut-btn" data-term-cmd="about">about</button>
+            <button type="button" class="term-shortcut-btn" data-term-cmd="skills">skills</button>
+            <button type="button" class="term-shortcut-btn" data-term-cmd="projects">projects</button>
+            <button type="button" class="term-shortcut-btn" data-term-cmd="aws">aws</button>
+            <button type="button" class="term-shortcut-btn" data-term-cmd="contact">contact</button>
+            <button type="button" class="term-shortcut-btn" data-term-cmd="clear">clear</button>
+          </div>
+
+          <div class="terminal-window">
+            <div class="terminal-topbar">
+              <div class="terminal-controls-group" aria-hidden="true">
+                <span class="term-dot term-dot-red"></span>
+                <span class="term-dot term-dot-amber"></span>
+                <span class="term-dot term-dot-green"></span>
+              </div>
+              <span class="font-mono small text-secondary">local-portfolio-cli (simulation)</span>
+            </div>
+
+            <div id="terminalOutput" class="terminal-body" aria-live="polite"></div>
+
+            <form id="terminalForm" class="terminal-input-row">
+              <label for="terminalInput" class="terminal-prompt">cloudsec@portfolio:~$</label>
+              <input
+                type="text"
+                id="terminalInput"
+                class="terminal-input"
+                autocomplete="off"
+                spellcheck="false"
+                data-i18n-placeholder="termPlaceholder"
+                placeholder="Type a command (e.g. 'help') and press Enter..."
+              />
+              <button type="submit" class="btn-cloud-primary btn-sm" data-i18n="termRunBtn">Run</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- I. Certifications Section (Editable Placeholders) -->
+      <section id="certifications" class="section-surface section-alt">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <div class="section-kicker">
+              <i data-lucide="award" style="width: 16px; height: 16px" aria-hidden="true"></i>
+              <span data-i18n="certsKicker">Credentials &amp; Learning Path</span>
+            </div>
+            <h2 class="section-title" data-i18n="certsTitle">AWS Certifications (Editable Placeholders)</h2>
+            <p class="section-subtitle" data-i18n="certsSubtitle">
+              Sample entries representing target or in-progress AWS certifications. Update status and verification links once earned.
+            </p>
+          </div>
+
+          <div id="certificationsGrid" class="row g-4"></div>
+        </div>
+      </section>
+
+      <!-- J. GitHub & Professional Links -->
+      <section id="links" class="section-surface">
+        <div class="container">
+          <div class="section-header reveal-on-scroll">
+            <div class="section-kicker">
+              <i data-lucide="link" style="width: 16px; height: 16px" aria-hidden="true"></i>
+              <span data-i18n="linksKicker">Connect &amp; Resources</span>
+            </div>
+            <h2 class="section-title" data-i18n="linksTitle">GitHub &amp; Professional Links</h2>
+            <p class="section-subtitle" data-i18n="linksSubtitle">
+              Update these editable placeholder links with your real profiles and resume file.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-sm-6 col-lg-3">
+              <a
+                href="https://github.com/your-username"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cloud-card text-decoration-none d-block"
+              >
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                </div>
+                <h3 class="h5 fw-bold mb-1">GitHub</h3>
+                <p class="small text-secondary mb-0">github.com/your-username (Editable)</p>
+              </a>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+              <a
+                href="https://linkedin.com/in/your-profile"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cloud-card text-decoration-none d-block"
+              >
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                </div>
+                <h3 class="h5 fw-bold mb-1">LinkedIn</h3>
+                <p class="small text-secondary mb-0">linkedin.com/in/your-profile (Editable)</p>
+              </a>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+              <a href="mailto:your.email@example.com" class="cloud-card text-decoration-none d-block">
+                <div class="service-icon-box" aria-hidden="true"><i data-lucide="mail"></i></div>
+                <h3 class="h5 fw-bold mb-1">Email</h3>
+                <p class="small text-secondary mb-0">your.email@example.com (Editable)</p>
+              </a>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+              <button type="button" data-cv-download class="cloud-card text-start w-100 border">
+                <div class="service-icon-box" aria-hidden="true"><i data-lucide="file-down"></i></div>
+                <h3 class="h5 fw-bold mb-1">CV Download</h3>
+                <p class="small text-secondary mb-0">Download editable CV template</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- K. Contact Section -->
+      <section id="contact" class="section-surface section-alt">
+        <div class="container">
+          <div class="row g-4 g-lg-5 align-items-start">
+            <div class="col-lg-5 reveal-on-scroll">
+              <div class="section-kicker">
+                <i data-lucide="send" style="width: 16px; height: 16px" aria-hidden="true"></i>
+                <span data-i18n="contactKicker">Get In Touch</span>
+              </div>
+              <h2 class="section-title" data-i18n="contactTitle">Contact &amp; Project Inquiries</h2>
+              <p class="section-subtitle mb-4" data-i18n="contactSubtitle">
+                Frontend-only validation with mailto draft generation. Connect a form endpoint anytime for direct server submission.
+              </p>
+
+              <div class="cloud-card">
+                <h3 class="h6 fw-bold mb-2">Static Site Contact Flow</h3>
+                <p class="small text-secondary mb-3">
+                  Because this portfolio runs 100% client-side with zero backend or API keys, submitting validates your input and prepares a pre-filled email draft via your mail client.
+                </p>
+                <div class="small font-mono text-secondary">
+                  Target Address: your.email@example.com
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-7 reveal-on-scroll">
+              <div class="cloud-card">
+                <form id="contactForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="contactName" class="form-label fw-semibold small" data-i18n="contactNameLabel">
+                        Full Name
+                      </label>
+                      <input
+                        type="text"
+                        id="contactName"
+                        class="form-cloud-control"
+                        data-i18n-placeholder="contactNamePh"
+                        placeholder="Your full name"
+                        required
+                      />
+                      <div id="contactNameError" class="field-error-msg" role="alert"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                      <label for="contactEmail" class="form-label fw-semibold small" data-i18n="contactEmailLabel">
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        id="contactEmail"
+                        class="form-cloud-control"
+                        data-i18n-placeholder="contactEmailPh"
+                        placeholder="name@example.com"
+                        required
+                      />
+                      <div id="contactEmailError" class="field-error-msg" role="alert"></div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="contactSubject" class="form-label fw-semibold small" data-i18n="contactSubjectLabel">
+                        Subject
+                      </label>
+                      <input
+                        type="text"
+                        id="contactSubject"
+                        class="form-cloud-control"
+                        data-i18n-placeholder="contactSubjectPh"
+                        placeholder="Cloud infrastructure inquiry or role"
+                        required
+                      />
+                      <div id="contactSubjectError" class="field-error-msg" role="alert"></div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="contactMessage" class="form-label fw-semibold small" data-i18n="contactMessageLabel">
+                        Message
+                      </label>
+                      <textarea
+                        id="contactMessage"
+                        rows="4"
+                        class="form-cloud-control"
+                        data-i18n-placeholder="contactMessagePh"
+                        placeholder="Write your message here (minimum 10 characters)..."
+                        required
+                      ></textarea>
+                      <div id="contactMessageError" class="field-error-msg" role="alert"></div>
+                    </div>
+
+                    <div class="col-12 pt-1">
+                      <button type="submit" class="btn-cloud-primary" data-i18n="contactSendBtn">
+                        Prepare Email Draft
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <div id="contactResultBox" class="contact-result-box" hidden>
+                  <div class="fw-semibold mb-2">Email Draft Ready</div>
+                  <p class="small text-secondary mb-3">
+                    Validation passed. Open your email client with the pre-filled message or copy the draft text below.
+                  </p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a id="contactMailtoLaunch" href="mailto:your.email@example.com" class="btn-cloud-primary btn-sm">
+                      Open Email Client
+                    </a>
+                    <button type="button" id="contactCopyDraftBtn" class="btn-cloud-secondary btn-sm">
+                      Copy Message Draft
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- L. Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row g-4 align-items-center justify-content-between">
+          <div class="col-md-5">
+            <a href="#home" class="brand-wordmark mb-2">
+              <span class="brand-monogram" aria-hidden="true">CS</span>
+              <span data-i18n="brandName">CloudSec Portfolio</span>
+            </a>
+            <p class="small text-secondary mb-0" data-i18n="footerNote">
+              Editable AWS Cloud Engineer &amp; Cloud Security Portfolio Template.
+            </p>
+          </div>
+
+          <div class="col-md-4 d-flex flex-wrap gap-3 small">
+            <a href="#about" class="text-secondary text-decoration-none" data-i18n="navAbout">About</a>
+            <a href="#skills" class="text-secondary text-decoration-none" data-i18n="navSkills">Skills</a>
+            <a href="#projects" class="text-secondary text-decoration-none" data-i18n="navProjects">Projects</a>
+            <a href="#architecture" class="text-secondary text-decoration-none" data-i18n="navArch">Architecture</a>
+            <a href="#contact" class="text-secondary text-decoration-none" data-i18n="navContact">Contact</a>
+          </div>
+
+          <div class="col-md-3 d-flex justify-content-md-end">
+            <button type="button" id="backToTopBtn" class="back-to-top-btn">
+              <i data-lucide="arrow-up" style="width: 16px; height: 16px" aria-hidden="true"></i>
+              <span data-i18n="backToTop">Back to Top</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-top border-secondary-subtle d-flex flex-wrap justify-content-between gap-2 small text-secondary">
+          <span>&copy; 2026 [Your Name Here] · All Rights Reserved</span>
+          <span>GitHub · LinkedIn · Email (Editable Placeholders)</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div
+      class="modal fade"
+      id="projectDetailsModal"
+      tabindex="-1"
+      aria-labelledby="projectModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content cloud-modal">
+          <div class="modal-header cloud-modal-header">
+            <h2 class="modal-title h5 fw-bold mb-0" id="projectModalTitle">Project Details</h2>
+            <button type="button" class="btn-close-cloud" data-bs-dismiss="modal" aria-label="Close modal">
+              <i data-lucide="x" style="width: 18px; height: 18px" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="modal-body p-4">
+            <p id="projectModalNotice" class="small fw-semibold mb-3" style="color: var(--accent-amber)"></p>
+            <p id="projectModalDesc" class="text-secondary mb-3"></p>
+            <div class="small fw-semibold mb-2">Architecture &amp; Security Highlights</div>
+            <ul id="projectModalPoints" class="small text-secondary ps-3 mb-3"></ul>
+            <div class="pt-3 border-top border-secondary-subtle small">
+              <span class="fw-semibold">Technologies: </span>
+              <span id="projectModalTech" class="text-secondary"></span>
+            </div>
+          </div>
+          <div class="modal-footer cloud-modal-footer">
+            <a
+              id="projectModalGithub"
+              href="https://github.com/your-username"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-cloud-primary btn-sm"
+            >
+              Open GitHub Placeholder
+            </a>
+            <button type="button" class="btn-cloud-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Local Vendor & Modular Portfolio Scripts (Works offline & via file://) -->
+    <script src="./assets/vendor/bootstrap.bundle.min.js" defer></script>
+    <script src="./assets/vendor/lucide.min.js" defer></script>
+    <script src="./assets/vendor/three-cloud.bundle.js" defer></script>
+    <script src="./assets/js/portfolio-logic.js" defer></script>
+    <script src="./assets/js/translations.js" defer></script>
+    <script src="./assets/js/theme.js" defer></script>
+    <script src="./assets/js/animations.js" defer></script>
+    <script src="./assets/js/architecture.js" defer></script>
+    <script src="./assets/js/terminal.js" defer></script>
+    <script src="./assets/js/interactions.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
+  </body>
+</html>
